@@ -17,6 +17,8 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const shuffle=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
 const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const okLink=u=>/^https:\/\//.test(u||"");
+/* accetta anche link incollati senza https:// o con http:// */
+const fixLink=u=>{u=String(u||"").trim().replace(/^<|>$/g,"");if(!u)return"";if(/^http:\/\//i.test(u))u="https://"+u.slice(7);if(!/^https:\/\//i.test(u)&&/^[\w-]+(\.[\w-]+)+(\/|$)/.test(u))u="https://"+u;return okLink(u)?u:null};
 const COLORS=[["#ff3fa4","#4a0f4a"],["#9b6bff","#1c1050"],["#3fffb0","#0b3a3a"],["#3fe0ff","#0d2050"],["#ffb648","#5a1a10"],["#ff7a9c","#3a1046"],["#e8c36a","#3a2208"]];
 const EMB=[ // simboli delle bustine
  `<svg viewBox="0 0 100 100"><rect x="30" y="18" width="40" height="58" rx="5" fill="#fff" opacity=".9" transform="rotate(-12 50 50)"/><rect x="34" y="24" width="40" height="58" rx="5" fill="#2a1257" stroke="#ffe7a6" stroke-width="3" transform="rotate(8 50 50)"/><path d="M54 40l3 10 10 3-10 3-3 10-3-10-10-3 10-3z" fill="#ffe7a6"/></svg>`,
@@ -254,7 +256,7 @@ async function addFiles(files){if(!logged())return;
   for(const f of files){if(!f.type.startsWith("image/"))continue;
     try{amsg("Carico "+f.name+"…");const{b,w,h,ext}=await toImg(f),n=Math.max(0,...A.map(a=>a.n))+1,img=`img/${pad(n)}.${ext}`;
       await ghPut(img,b,`Nuova carta #${pad(n)}`);URLS[img]=URL.createObjectURL(b);
-      A.push({n,s:$("aSer").value,img,w,h,date:today(),link:okLink($("aLink").value.trim())?$("aLink").value.trim():"",sold:false});
+      A.push({n,s:$("aSer").value,img,w,h,date:today(),link:fixLink($("aLink").value)||"",sold:false});
       const[x,y]=mid($("aDrop"));burst(x,y,["#e8c36a","#ff3fa4","#3fe0ff","#fff"],40,9);
     }catch(e){amsg("Non riesco a caricare "+f.name+" ("+e.message+")")}}
   $("aLink").value="";saveData();render();aList()}
@@ -273,11 +275,12 @@ function aList(){
 $("sCur").onchange=()=>{SITE.cur=$("sCur").value.trim()||"$";saveData();render();aList()};
 $("sPrice").onchange=()=>{SITE.price=$("sPrice").value===""?10:+$("sPrice").value;saveData();render();aList()};
 $("sColl").addEventListener("change",async e=>{const el=e.target;
-  if(el.dataset.c!==undefined){const u=el.value.trim();SITE.collections[+el.dataset.c].url=okLink(u)?u:"";saveData()}
+  if(el.dataset.c!==undefined){const u=fixLink(el.value);if(u===null){amsg("Questo link non sembra valido: copialo dalla barra degli indirizzi di DeviantArt.");return}
+    SITE.collections[+el.dataset.c].url=u;el.value=u;saveData();if(!$("vColl").hidden)packs();if(u)amsg("✓ Link di "+SITE.collections[+el.dataset.c].name+" salvato.")}
   if(el.dataset.cv!==undefined&&el.files[0]){const i=+el.dataset.cv;try{amsg("Carico la copertina…");const{b,ext}=await toImg(el.files[0],600),p=`img/coll-${i+1}.${ext}`;
     await ghPut(p,b,"Copertina collezione");URLS[p]=URL.createObjectURL(b);SITE.collections[i].cover=p;saveData();aList()}catch(err){amsg("Non riesco a caricare l’immagine.")}}});
 $("aList").addEventListener("change",e=>{const el=e.target,a=A.find(x=>x.n===+el.closest(".ai").dataset.n);if(!a)return;
-  if(el.dataset.f==="s")a.s=el.value;if(el.dataset.f==="link")a.link=okLink(el.value.trim())?el.value.trim():"";if(el.dataset.f==="price"){if(el.value==="")delete a.price;else a.price=+el.value}saveData();render()});
+  if(el.dataset.f==="s")a.s=el.value;if(el.dataset.f==="link"){const u=fixLink(el.value);if(u===null){amsg("Questo link non sembra valido: copialo dalla barra degli indirizzi di DeviantArt.");return}a.link=u;el.value=u}if(el.dataset.f==="price"){if(el.value==="")delete a.price;else a.price=+el.value}saveData();render()});
 $("aList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=A.find(x=>x.n===+b.closest(".ai").dataset.n);if(!a)return;
   if(b.dataset.f==="del"){if(!b.dataset.arm){b.dataset.arm=1;b.textContent="Sicura?";setTimeout(()=>{b.textContent="🗑";delete b.dataset.arm},2500);return}A=A.filter(x=>x!==a)}
   if(b.dataset.f==="sold")a.sold=!a.sold;
