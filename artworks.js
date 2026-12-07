@@ -1,6 +1,6 @@
 // Dati del sito. Il pannello Gestisci aggiorna questo file da solo.
 window.SITE={"cur":"$","price":10,"collections":[{"name":"Duelist Adoptables","sub":"161 adoptable","url":""},{"name":"Wizard Adoptables","sub":"75 adoptable","url":""},{"name":"Arcane Menagerie","sub":"100 artwork","url":""},{"name":"Prismatic Bestiary","sub":"100 artwork","url":""},{"name":"Trainer Adoptables","sub":"13 adoptable","url":""},{"name":"Sailor Adoptables","sub":"24 adoptable","url":""}]};
-window.ARTWORKS=[{"n":1,"s":"old","img":"img/001.webp","w":900,"h":900,"date":"2026-06-01","link":"","sold":false},
+window.ARTWORKS=[{"n":1,"s":"old","img":"img/001.webp","w":900,"h":900,"date":"2026-06-01","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-001-1389584665","sold":false},
 {"n":2,"s":"old","img":"img/002.webp","w":900,"h":900,"date":"2026-06-01","link":"","sold":false},
 {"n":3,"s":"old","img":"img/003.webp","w":900,"h":900,"date":"2026-06-01","link":"","sold":false},
 {"n":4,"s":"old","img":"img/004.webp","w":900,"h":900,"date":"2026-06-01","link":"","sold":false},
