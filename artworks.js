@@ -27,7 +27,7 @@ window.ARTWORKS=[{"n":1,"s":"old","img":"img/001.webp","w":900,"h":900,"date":"2
 {"n":25,"s":"new","img":"img/025.webp","w":900,"h":1164,"date":"2026-11-30","link":"","sold":false},
 {"n":26,"s":"new","img":"img/026.webp","w":900,"h":1164,"date":"2026-11-30","link":"","sold":false},
 {"n":27,"s":"new","img":"img/027.webp","w":900,"h":1164,"date":"2026-11-30","link":"","sold":false},
-{"n":28,"s":"new","img":"img/028.webp","w":900,"h":1164,"date":"2026-11-30","link":"","sold":false},
+{"n":28,"s":"new","img":"img/028.webp","w":900,"h":1164,"date":"2026-11-30","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-028-1414932442","sold":false},
 {"n":29,"s":"new","img":"img/029.webp","w":900,"h":1164,"date":"2026-11-30","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-029-1414932473","sold":false},
 {"n":30,"s":"new","img":"img/030.webp","w":900,"h":1164,"date":"2026-11-30","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-030-1414932496","sold":false},
 {"n":31,"s":"new","img":"img/031.webp","w":900,"h":1164,"date":"2026-11-30","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-031-1414932521","sold":false},
