@@ -3,7 +3,7 @@ window.SITE={"cur":"$","price":10,"collections":[{"name":"Duelist Adoptables","s
 window.ARTWORKS=[{"n":1,"s":"old","img":"img/001.webp","w":900,"h":900,"date":"2026-06-01","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-001-1389584665","sold":false},
 {"n":2,"s":"old","img":"img/002.webp","w":900,"h":900,"date":"2026-06-01","link":"","sold":false},
 {"n":3,"s":"old","img":"img/003.webp","w":900,"h":900,"date":"2026-06-01","link":"","sold":false},
-{"n":4,"s":"old","img":"img/004.webp","w":900,"h":900,"date":"2026-06-01","link":"","sold":false},
+{"n":4,"s":"old","img":"img/004.webp","w":900,"h":900,"date":"2026-06-01","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-004-1389584909","sold":false},
 {"n":5,"s":"old","img":"img/005.webp","w":900,"h":900,"date":"2026-06-01","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-005-1389584950","sold":false},
 {"n":6,"s":"old","img":"img/006.webp","w":900,"h":900,"date":"2026-06-01","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-006-1389584979","sold":false},
 {"n":7,"s":"old","img":"img/007.webp","w":900,"h":900,"date":"2026-06-01","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-007-1389585011","sold":false},
