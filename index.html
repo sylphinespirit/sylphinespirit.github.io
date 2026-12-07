@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -41,7 +41,7 @@ a{color:inherit}
 #intro .skip{position:absolute;bottom:20px;right:20px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #e8c36a55;background:#0b0814aa;color:#f3eefc;font:600 15px Figtree,sans-serif;cursor:pointer}
 #intro .flash{position:absolute;inset:0;background:radial-gradient(circle,#fff 0,#ffe7a6 20%,transparent 60%);opacity:0;pointer-events:none}
 </style>
-<div id="intro" aria-hidden="true"><div class="flash"></div><h1>Legendary Artworks</h1><div class="deck" id="deck"></div><button class="skip" id="skip">Salta ›</button></div>
+<div id="intro" aria-hidden="true"><div class="flash"></div><h1>Legendary Artworks</h1><div class="deck" id="deck"></div><button class="skip" id="skip">Skip ›</button></div>
 
 <!-- ============ NAV ============ -->
 <style>
@@ -58,7 +58,7 @@ nav .links a.here{background:rgba(232,195,106,.18);color:var(--gold)}
 </style>
 <nav>
   <a class="logo" href="#home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#e8c36a"/></svg><span class="lt">Sylphine<b>Spirit</b></span></a>
-  <div class="links"><a class="sec" href="#nuove">Nuova serie</a><a class="sec" href="#classiche">Prima serie</a><a href="#gioca" data-v="gioca">Gioca</a><a href="#collezioni" data-v="collezioni">Collezioni</a><a class="cta" id="daLink" href="https://www.deviantart.com/sylphinespirit/shop">Shop</a></div>
+  <div class="links"><a class="sec" href="#nuove">New series</a><a class="sec" href="#classiche">First series</a><a href="#gioca" data-v="gioca">Play</a><a href="#collezioni" data-v="collezioni">Collections</a><a class="cta" id="daLink" href="https://www.deviantart.com/sylphinespirit/shop">Shop</a></div>
 </nav>
 
 <!-- ============ HOME ============ -->
@@ -97,8 +97,8 @@ nav .links a.here{background:rgba(232,195,106,.18);color:var(--gold)}
   </g></svg>
   <div>
     <h1>Legendary Artworks</h1>
-    <p>Mostri, guerrieri e incantatrici in stile carte da duello. Ogni artwork è un adoptable unico: quando viene preso, è solo tuo.</p>
-    <div class="btns"><a class="btn main" href="#nuove">✦ Scopri la nuova serie</a><a class="btn shop" id="heroShop" href="https://www.deviantart.com/sylphinespirit/shop">Vai allo shop</a></div>
+    <p>Monsters, warriors and sorceresses in duel-card style. Every artwork is a one-of-a-kind adoptable: once it’s taken, it’s yours alone.</p>
+    <div class="btns"><a class="btn main" href="#nuove">✦ Explore the new series</a><a class="btn shop" id="heroShop" href="https://www.deviantart.com/sylphinespirit/shop">Visit the shop</a></div>
   </div>
   <div class="fan" id="fan"></div>
 </header>
@@ -121,13 +121,13 @@ nav .links a.here{background:rgba(232,195,106,.18);color:var(--gold)}
 .tog input:focus-visible+span{outline:3px solid var(--gold)}
 </style>
 <section class="band" id="nuove"><div class="in">
-  <div class="head"><div><span class="tag">Nuova serie</span><h2>Le carte <em>nuove</em></h2><p>Il formato carta completo, con cornice Legendary Artworks.</p></div>
-  <label class="tog"><input type="checkbox" id="onlyNew"><span></span>Solo disponibili</label></div>
+  <div class="head"><div><span class="tag">New series</span><h2>The <em>new</em> cards</h2><p>The full card format, with the Legendary Artworks frame.</p></div>
+  <label class="tog"><input type="checkbox" id="onlyNew"><span></span>Available only</label></div>
   <div class="grid" id="gNew"></div>
 </div></section>
 <section class="band" id="classiche"><div class="in">
-  <div class="head"><div><span class="tag c">Prima serie</span><h2>Dove tutto è <em>iniziato</em></h2><p>I primi artwork della collezione: draghi, cavalieri e bestie elementali.</p></div>
-  <label class="tog"><input type="checkbox" id="onlyOld"><span></span>Solo disponibili</label></div>
+  <div class="head"><div><span class="tag c">First series</span><h2>Where it all <em>began</em></h2><p>The first artworks of the collection: dragons, knights and elemental beasts.</p></div>
+  <label class="tog"><input type="checkbox" id="onlyOld"><span></span>Available only</label></div>
   <div class="grid" id="gOld"></div>
 </div></section>
 
@@ -181,18 +181,18 @@ nav .links a.here{background:rgba(232,195,106,.18);color:var(--gold)}
 footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:14px}
 </style>
 <section class="band" id="info"><div class="in">
-  <div class="head"><div><span class="tag">Adoptables</span><h2>Come <em>funziona</em></h2></div></div>
+  <div class="head"><div><span class="tag">Adoptables</span><h2>How it <em>works</em></h2></div></div>
   <div class="steps">
-    <div class="step"><div class="n">I</div><h3>Scegli la carta</h3><p>Sfoglia le serie e trova il mostro o il personaggio che fa per te.</p></div>
-    <div class="step"><div class="n">II</div><h3>Apri lo shop</h3><p>Premi “Compra su DeviantArt” sulla carta, oppure vai direttamente al mio shop.</p></div>
-    <div class="step"><div class="n">III</div><h3>È tua</h3><p>Acquisti in un clic dallo shop di DeviantArt e l’adoptable diventa tuo, per sempre.</p></div>
+    <div class="step"><div class="n">I</div><h3>Pick your card</h3><p>Browse the series and find the monster or character that speaks to you.</p></div>
+    <div class="step"><div class="n">II</div><h3>Open the shop</h3><p>Tap “Buy on DeviantArt” on the card, or head straight to my shop.</p></div>
+    <div class="step"><div class="n">III</div><h3>It’s yours</h3><p>Buy it in one click from the DeviantArt shop and the adoptable is yours, forever.</p></div>
   </div>
   <div class="teasers">
-    <a class="teaser g" href="#gioca"><span class="ic" aria-hidden="true">🎴</span><h3>Gioca</h3><p>Tre minigiochi con le carte della collezione. Batti il tuo record!</p></a>
-    <a class="teaser c" href="#collezioni"><span class="ic" aria-hidden="true">📦</span><h3>Altre collezioni</h3><p>Duelist, Wizard, Trainer e tante altre collezioni da scoprire.</p></a>
+    <a class="teaser g" href="#gioca"><span class="ic" aria-hidden="true">🎴</span><h3>Play</h3><p>Three mini-games with the cards of the collection. Beat your best score!</p></a>
+    <a class="teaser c" href="#collezioni"><span class="ic" aria-hidden="true">📦</span><h3>More collections</h3><p>Duelist, Wizard, Trainer and many more collections to discover.</p></a>
   </div>
 </div></section>
-<footer><span>© SylphineSpirit · Legendary Artworks</span><span>Ogni adoptable è unico.</span></footer>
+<footer><span>© SylphineSpirit · Legendary Artworks</span><span>Every adoptable is one of a kind.</span></footer>
 </main>
 
 <!-- ============ GIOCA: HUB ============ -->
@@ -233,11 +233,11 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;
 @keyframes pz{0%,60%,100%{transform:none}20%{transform:translateY(-10px) rotate(8deg) scale(1.15)}40%{transform:translateY(0)}}
 </style>
 <section class="vpage">
-  <div class="vtitle"><h1>Sala Giochi</h1><p>Tre sfide con le carte della collezione. Guadagna fino a 3 stelle in ogni gioco e batti il tuo record.</p></div>
+  <div class="vtitle"><h1>Game Room</h1><p>Three challenges with the cards of the collection. Earn up to 3 stars in each game and beat your best score.</p></div>
   <div class="games">
-    <a class="gtile m" href="#memory"><div class="scene sc-m"><div class="mini"></div><div class="mini"></div></div><h2>Memory</h2><p>Trova le coppie di carte nel minor numero di mosse.</p><div class="row"><span class="stars" data-g="memory"></span><span class="go">Gioca ›</span></div></a>
-    <a class="gtile s" href="#segui"><div class="scene sc-s"><div class="mini"></div><div class="mini f"></div><div class="mini"></div></div><h2>Segui la Carta</h2><p>Non perdere di vista la carta mentre le altre si mescolano.</p><div class="row"><span class="stars" data-g="segui"></span><span class="go">Gioca ›</span></div></a>
-    <a class="gtile p" href="#puzzle"><div class="scene sc-p"><div class="pz"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h2>Puzzle Leggendario</h2><p>Ricomponi l’artwork scambiando i pezzi.</p><div class="row"><span class="stars" data-g="puzzle"></span><span class="go">Gioca ›</span></div></a>
+    <a class="gtile m" href="#memory"><div class="scene sc-m"><div class="mini"></div><div class="mini"></div></div><h2>Memory</h2><p>Find the matching pairs in as few moves as possible.</p><div class="row"><span class="stars" data-g="memory"></span><span class="go">Play ›</span></div></a>
+    <a class="gtile s" href="#segui"><div class="scene sc-s"><div class="mini"></div><div class="mini f"></div><div class="mini"></div></div><h2>Follow the Card</h2><p>Keep your eye on the card while the others shuffle around.</p><div class="row"><span class="stars" data-g="segui"></span><span class="go">Play ›</span></div></a>
+    <a class="gtile p" href="#puzzle"><div class="scene sc-p"><div class="pz"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h2>Legendary Puzzle</h2><p>Rebuild the artwork by swapping the pieces.</p><div class="row"><span class="stars" data-g="puzzle"></span><span class="go">Play ›</span></div></a>
   </div>
 </section>
 </main>
@@ -294,7 +294,7 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;
 .dc.gl{box-shadow:0 0 0 3px #ffd84d,0 0 24px #ffd84d}
 </style>
 <div class="phone">
-  <div class="pbar"><button class="ib2" id="pBack" aria-label="Torna ai giochi">‹</button><h2 id="pTitle">Gioco</h2><button class="ib2" id="pHelp" aria-label="Come si gioca">?</button><button class="ib2" id="pSnd" aria-label="Suoni">🔊</button></div>
+  <div class="pbar"><button class="ib2" id="pBack" aria-label="Back to games">‹</button><h2 id="pTitle">Game</h2><button class="ib2" id="pHelp" aria-label="How to play">?</button><button class="ib2" id="pSnd" aria-label="Sound">🔊</button></div>
   <div class="hud" id="hud"></div>
   <div class="stage" id="stage"></div>
 </div>
@@ -322,7 +322,7 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;
 .pk:hover .open{opacity:1;transform:translateY(-2px)}
 </style>
 <section class="vpage">
-  <div class="vtitle"><h1>Le Collezioni</h1><p>Ogni collezione ha il suo stile. Scegli quella che ti ispira e guardala su DeviantArt.</p></div>
+  <div class="vtitle"><h1>The Collections</h1><p>Every collection has its own style. Pick the one that inspires you and see it on DeviantArt.</p></div>
   <div class="packs" id="packs"></div>
 </section>
 </main>
@@ -341,10 +341,10 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;
 .lbBar .buy.off{background:#2a2142;color:var(--mut)}
 @media(max-width:560px){.lbBar{flex-wrap:wrap;justify-content:center;width:92vw}}
 </style>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Carta ingrandita">
-  <button class="x" id="lbX" aria-label="Chiudi">✕</button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Card preview">
+  <button class="x" id="lbX" aria-label="Close">✕</button>
   <div id="lbCard"></div>
-  <div class="lbBar"><button id="lbP" aria-label="Precedente">←</button><span id="lbN"></span><a class="btn main buy" id="lbBuy" href="https://www.deviantart.com/">Compra su DeviantArt</a><button id="lbNx" aria-label="Successiva">→</button></div>
+  <div class="lbBar"><button id="lbP" aria-label="Previous">←</button><span id="lbN"></span><a class="btn main buy" id="lbBuy" href="https://www.deviantart.com/">Buy on DeviantArt</a><button id="lbNx" aria-label="Next">→</button></div>
 </div>
 
 <!-- ============ ADMIN ============ -->

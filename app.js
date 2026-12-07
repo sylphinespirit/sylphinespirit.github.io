@@ -67,7 +67,7 @@ const setSnd=v=>{SND=v;store.set("la-snd",v)};
 /* ====== carte ====== */
 function cardHTML(a,i,shown){
   const sq=a.h/a.w<1.1;
-  return`<div class="tilt${shown?" shown":""}${a.sold?" isold":""}" tabindex="0" role="button" aria-label="Apri Legendary Artwork #${pad(a.n)}${a.sold?", venduta":""}" data-n="${a.n}" style="--glow:${GLOW[i%GLOW.length]}"><div class="flip">
+  return`<div class="tilt${shown?" shown":""}${a.sold?" isold":""}" tabindex="0" role="button" aria-label="Open Legendary Artwork #${pad(a.n)}${a.sold?", sold":""}" data-n="${a.n}" style="--glow:${GLOW[i%GLOW.length]}"><div class="flip">
     <div class="card${sq?" sqf":""}"><img src="${esc(src(a))}" alt="Legendary Artwork #${pad(a.n)}" loading="lazy" decoding="async" width="${+a.w||900}" height="${+a.h||900}">${sq?`<span class="lab">#${pad(a.n)}</span>`:""}${a.sold?`<span class="stamp${shown?"":" pend"}"><i>SOLD</i></span>`:isNew(a)?'<span class="newb">NUOVA</span>':""}<div class="holo"></div><div class="spark"></div><div class="glare"></div></div><div class="back">${BSVG}</div></div></div>`;
 }
 /* inclinazione a molla */
@@ -106,7 +106,7 @@ function render(){
   const nw=A.filter(a=>a.s==="new"&&(!$("onlyNew").checked||!a.sold)).sort((x,y)=>y.n-x.n),od=A.filter(a=>a.s!=="new"&&(!$("onlyOld").checked||!a.sold)).sort((x,y)=>x.n-y.n);
   ORDER=[...nw,...od];
   const done=render.did;
-  const fill=(id,list)=>{$(id).innerHTML=list.length?list.map((a,i)=>cardHTML(a,i,done)).join(""):'<p style="color:var(--mut)">Tutte vendute! Torna presto per le nuove carte.</p>'};
+  const fill=(id,list)=>{$(id).innerHTML=list.length?list.map((a,i)=>cardHTML(a,i,done)).join(""):'<p style="color:var(--mut)">All sold out! Come back soon for new cards.</p>'};
   fill("gNew",nw);fill("gOld",od);
   if(!FAN||FAN.some(a=>!A.includes(a))){const allNew=A.filter(a=>a.s==="new");FAN=[...shuffle(allNew.filter(a=>!a.sold)),...shuffle(allNew.filter(a=>a.sold))].slice(0,3)}
   $("fan").innerHTML=[FAN[1],FAN[0],FAN[2]].filter(Boolean).map((a,i)=>cardHTML(a,i,true).replace('<div class="flip">','<div class="float"><div class="flip">').replace(/<\/div><\/div>$/,"</div></div></div>")).join("");
@@ -121,7 +121,7 @@ function openLb(n){idx=Math.max(0,ORDER.findIndex(a=>a.n===n));showLb(true)}
 function showLb(first){const a=ORDER[idx];if(!a)return;
   $("lbCard").innerHTML=cardHTML(a,idx,true);$("lb").style.setProperty("--ar",a.w/a.h);
   $("lbN").textContent="#"+pad(a.n);const t=$("lbCard").firstElementChild;bind(t);
-  const b=$("lbBuy");if(a.sold){b.textContent="Venduta · vedi le altre";b.href=DA_GALLERY;b.classList.add("off")}else{b.textContent=`Compra a ${money(a)} su DeviantArt`;b.href=okLink(a.link)?a.link:DA_GALLERY;b.classList.remove("off")}
+  const b=$("lbBuy");if(a.sold){b.textContent="Sold · see the others";b.href=DA_GALLERY;b.classList.add("off")}else{b.textContent=`Buy for ${money(a)} on DeviantArt`;b.href=okLink(a.link)?a.link:DA_GALLERY;b.classList.remove("off")}
   if(first){$("lb").classList.add("open");document.body.style.overflow="hidden";$("lbX").focus()}
   else if(!RM)t.animate([{transform:"translateX(40px) rotate(4deg)",opacity:0},{transform:"none",opacity:1}],{duration:350,easing:"cubic-bezier(.2,1.4,.4,1)"});
   sfx.whoosh();requestAnimationFrame(()=>{const[x,y]=mid(t);burst(x,y,["#e8c36a","#ff3fa4","#3fe0ff","#fff"],first?50:24,first?11:7)})}
@@ -139,10 +139,10 @@ $("lb").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;i
 
 /* ====== COLLEZIONI ====== */
 function packs(){
-  const list=[...SITE.collections,{name:"Tutta la galleria",sub:"su DeviantArt",url:DA_ALL,all:true}];
+  const list=[...SITE.collections,{name:"Full gallery",sub:"on DeviantArt",url:DA_ALL,all:true}];
   $("packs").innerHTML=list.map((c,i)=>{const[a,b]=c.all?COLORS[6]:COLORS[i%6];return`<a class="pk" href="${esc(okLink(c.url)?c.url:DA_ALL)}"><div class="pack" style="--a:${a};--b:${b}">
     <span class="crimp t"></span><div class="win2">${c.cover?`<img src="${esc(URLS[c.cover]||c.cover)}" alt="">`:EMB[c.all?6:i%6]}</div>
-    <div class="pinfo"><h3>${esc(c.name)}</h3><small>${esc(c.sub||"")}</small></div><div class="holo"></div><div class="glare"></div><span class="crimp bt"></span></div><span class="open">Vai alla collezione ›</span></a>`}).join("");
+    <div class="pinfo"><h3>${esc(c.name)}</h3><small>${esc(String(c.sub||"").replace(/adoptable$/,"adoptables").replace(/artwork$/,"artworks"))}</small></div><div class="holo"></div><div class="glare"></div><span class="crimp bt"></span></div><span class="open">See the collection ›</span></a>`}).join("");
   document.querySelectorAll(".pk").forEach((p,i)=>{bind(p,".pack",1.06);if(!RM)p.animate([{transform:"translateY(60px) rotate(-6deg)",opacity:0},{transform:"none",opacity:1}],{duration:600,delay:i*80,easing:"cubic-bezier(.2,1.4,.4,1)",fill:"backwards"})});
 }
 document.addEventListener("click",e=>{const p=e.target.closest(".pk");if(p){const[x,y]=mid(p);burst(x,y-80,["#fff","#ffd84d","#ff3fa4","#3fe0ff"],40,10);sfx.whoosh()}});
