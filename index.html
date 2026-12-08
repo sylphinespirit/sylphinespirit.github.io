@@ -213,6 +213,19 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;
 .gtile .go{background:#fff;color:#1b1030;font-weight:800;padding:10px 22px;border-radius:999px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
 .gtile:hover .go{transform:scale(1.1)}
 .stars{font-size:22px;letter-spacing:2px;color:#ffffff40}.stars b{color:#ffd84d;text-shadow:0 0 10px #ffb648;font-weight:400}
+.chron{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center;max-width:1100px;margin:0 auto 28px;padding:26px;border-radius:28px;text-decoration:none;overflow:hidden;background:radial-gradient(circle at 20% 50%,#ff3fa455,transparent 50%),linear-gradient(135deg,#3a1460,#120a2a);border:1px solid #e8c36a55;box-shadow:0 30px 60px -30px #000,0 0 60px -20px #e8c36a;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.chron:hover{transform:translateY(-8px) scale(1.01)}
+.chron h2{font-size:clamp(28px,4vw,44px);background:linear-gradient(180deg,#fff6d8,#e8c36a 60%,#b8862e);-webkit-background-clip:text;background-clip:text;color:transparent;margin:8px 0}
+.chron p{color:#e9e2ff;margin:0 0 14px}
+.chron .go{display:inline-block;background:#fff;color:#1b1030;font-weight:800;padding:12px 24px;border-radius:999px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.chron:hover .go{transform:scale(1.08)}
+.chron [data-story-badge]{animation:pulse 1.6s infinite}
+.chron-art{position:relative;height:220px}
+.chron-art span{position:absolute;left:50%;top:50%;width:120px;aspect-ratio:.72;margin:-83px 0 0 -60px;border-radius:10px;border:4px solid #2b1a10;box-shadow:inset 0 0 0 2px var(--gold),0 14px 30px #000a;background:radial-gradient(circle,#6b3fd6,#2a1257 55%,#120827)}
+.chron-art span:nth-child(1){rotate:-16deg;translate:-70px 10px;animation:float 5s ease-in-out infinite}
+.chron-art span:nth-child(2){z-index:2;background:linear-gradient(160deg,#ffe38a,#ff3fa4 50%,#3fe0ff);border-color:#fff6d8;animation:float 5s -1.6s ease-in-out infinite}
+.chron-art span:nth-child(3){rotate:16deg;translate:70px 10px;animation:float 5s -3.2s ease-in-out infinite}
+@media(max-width:700px){.chron{grid-template-columns:1fr}.chron-art{height:170px}}
 .gtile.m{--c:#ff3fa4;background:linear-gradient(160deg,#6b1a5a,#2a0f3a)}
 .gtile.s{--c:#3fe0ff;background:linear-gradient(160deg,#124a6e,#101634)}
 .gtile.p{--c:#ffd84d;background:linear-gradient(160deg,#6e4a12,#2a1410)}
@@ -234,6 +247,7 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;
 </style>
 <section class="vpage">
   <div class="vtitle"><h1>Game Room</h1><p>Three challenges with the cards of the collection. Earn up to 3 stars in each game and beat your best score.</p></div>
+  <a class="chron" href="#story"><div class="chron-art"><span></span><span></span><span></span></div><div class="chron-txt"><span class="tag g" data-story-badge>✦ New chapter today</span><h2>The Legendary Chronicle</h2><p>A new story chapter every day. Meet the legends of the cards, make your choices, gather 7 shards and face the final duel.</p><span class="go">Play today’s chapter ›</span></div></a>
   <div class="games">
     <a class="gtile m" href="#memory"><div class="scene sc-m"><div class="mini"></div><div class="mini"></div></div><h2>Memory</h2><p>Find the matching pairs in as few moves as possible.</p><div class="row"><span class="stars" data-g="memory"></span><span class="go">Play ›</span></div></a>
     <a class="gtile s" href="#segui"><div class="scene sc-s"><div class="mini"></div><div class="mini f"></div><div class="mini"></div></div><h2>Follow the Card</h2><p>Keep your eye on the card while the others shuffle around.</p><div class="row"><span class="stars" data-g="segui"></span><span class="go">Play ›</span></div></a>
@@ -298,6 +312,78 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;
   <div class="hud" id="hud"></div>
   <div class="stage" id="stage"></div>
 </div>
+</main>
+
+<!-- ============ STORIA ============ -->
+<main class="view" id="vStory" hidden>
+<style>
+#vStory{min-height:100svh;padding:86px max(3vw,12px) 24px;background:radial-gradient(70% 60% at 30% 40%,var(--b1,#3a1460),transparent 75%),radial-gradient(60% 60% at 90% 100%,#5a124055,transparent 70%),var(--b2,#0b0814);transition:background 1s}
+.sthead{max-width:1100px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sthead h1{font-size:clamp(20px,3vw,30px);color:var(--gold)}
+#stSeason{color:var(--mut);font-size:14px}
+#stHud{display:flex;gap:14px;align-items:center;font-weight:800}
+#stHud .sh{display:flex;gap:3px}
+.sh i,.shards i{width:12px;height:18px;clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%);background:#ffffff26;display:inline-block}
+.sh i.on,.shards i.on{background:linear-gradient(#fff6d8,#e8c36a);filter:drop-shadow(0 0 6px #ffd98a)}
+#stStage{position:relative;max-width:1100px;min-height:min(640px,calc(100svh - 160px));margin:0 auto;border-radius:26px;background:#0b081466;border:1px solid #ffffff18;backdrop-filter:blur(4px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(16px,3vw,40px);align-items:center;padding:clamp(18px,3vw,40px);overflow:hidden}
+#stStage>.titlecard,#stStage>.endcard,#stStage>.grim,#stStage>.allypick{grid-column:1/-1}
+.sc-l{display:grid;justify-items:center;gap:12px}
+.sc-l .tilt{width:min(100%,320px)}
+.nameplate{text-align:center}.nameplate b{display:block;font:900 24px Cinzel,serif;color:#fff}.nameplate span{color:var(--mut)}
+.nameplate em,.ally em{display:inline-block;margin-left:8px;font:800 12px Figtree,sans-serif;font-style:normal;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 25%,transparent);color:var(--c);border:1px solid var(--c)}
+.locart{font-size:120px;color:var(--gold);filter:drop-shadow(0 0 30px #e8c36a);animation:spin 20s linear infinite}
+.sc-lab{font:800 13px Figtree,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mag);margin-bottom:10px}
+.sc-t{font:500 clamp(18px,2vw,22px)/1.6 Figtree,sans-serif;color:#f3eefc;min-height:4.8em;margin:0 0 20px;cursor:pointer}
+.sc-ch{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 18px;border-radius:16px;border:1px solid #ffffff26;background:linear-gradient(90deg,#ffffff14,#ffffff06);color:var(--ink);font:700 17px Figtree,sans-serif;text-align:left;cursor:pointer;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s,border-color .2s}
+.choice:hover{transform:translateX(8px);background:linear-gradient(90deg,#e8c36a33,#ffffff08);border-color:var(--gold)}
+.choice span{font-size:22px;width:28px;text-align:center}
+.choice small{margin-left:auto;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);opacity:.8}
+.titlecard,.endcard{text-align:center;display:grid;justify-items:center;gap:12px;padding:20px}
+.titlecard span{font:800 14px Figtree,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mag)}
+.titlecard h2,.endcard h2{font-size:clamp(34px,6vw,64px);background:linear-gradient(180deg,#fff6d8,#e8c36a 60%,#9a6a1e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 20px #e8c36a66)}
+.titlecard:not(.intro) h2{animation:tcIn 1s cubic-bezier(.2,1.4,.4,1)}@keyframes tcIn{from{opacity:0;scale:.7;letter-spacing:.3em}}
+.titlecard p,.endcard p{color:#e3dbff;max-width:36em;margin:0}
+.shards{display:flex;gap:8px}.shards i{width:22px;height:34px}
+.hook{font-style:italic;color:#ffd0e8!important}
+.streak{font-weight:800;background:#ff7a3f22;border:1px solid #ff7a3f88;padding:8px 16px;border-radius:999px}
+.next{color:var(--mut)}.next b{color:#fff;font:800 22px Cinzel,serif}
+.sml{font-size:14px;color:var(--mut)}
+.endcard .picks{display:flex;gap:12px;justify-content:center}
+.endcard .picks a{width:96px;text-decoration:none;text-align:center;font-weight:700;font-size:13px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.endcard .picks a:hover{transform:translateY(-6px) rotate(-3deg)}
+.endcard .picks img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:9px;box-shadow:0 0 0 2px var(--gold)}
+.dice{position:absolute;inset:0;z-index:8;display:grid;place-content:center;justify-items:center;gap:10px;background:#0b0814cc;backdrop-filter:blur(3px);animation:ovin .3s;transition:opacity .25s}
+.dice.out{opacity:0}
+.d20{width:130px;height:130px;display:grid;place-items:center;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);background:linear-gradient(160deg,#9b6bff,#3a1460);animation:spin .5s linear infinite;box-shadow:inset 0 0 30px #000}
+.d20 b{font:900 46px Cinzel,serif;color:#fff;rotate:0deg}
+.d20.win{animation:dwin .5s cubic-bezier(.2,1.8,.4,1);background:linear-gradient(160deg,#ffe38a,#c08a2a)}.d20.win b{color:#2a1604}
+.d20.lose{animation:shk .4s;background:linear-gradient(160deg,#ff5a6e,#5a0a1a)}
+@keyframes dwin{0%{scale:.6}60%{scale:1.25}100%{scale:1}}
+.dice p{color:var(--mut);margin:0;font-weight:700}
+.dice h4{margin:0;font:900 30px Cinzel,serif}.dice h4.g{color:#ffd84d;text-shadow:0 0 16px #ffb648}.dice h4.b{color:#ff8fa0}
+.stmsg{position:absolute;left:50%;top:18px;translate:-50% 0;z-index:9;background:linear-gradient(90deg,var(--gold),#ffdf9a);color:#241604;font-weight:800;padding:10px 20px;border-radius:999px;box-shadow:0 10px 30px #0008;animation:ban 2.2s ease forwards;white-space:nowrap}
+.allypick{text-align:center}
+.allies{display:flex;gap:clamp(10px,2vw,24px);justify-content:center;flex-wrap:wrap;margin:16px 0}
+.ally{width:min(30vw,200px);padding:10px;border-radius:18px;border:1px solid #ffffff22;background:#ffffff0c;color:var(--ink);cursor:pointer;display:grid;gap:6px;justify-items:center;transition:transform .25s cubic-bezier(.3,1.6,.5,1),border-color .2s,box-shadow .2s}
+.ally:hover{transform:translateY(-10px) rotate(-2deg);border-color:var(--gold);box-shadow:0 0 30px -6px var(--gold)}
+.ally img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px}
+.ally b{font:800 17px Cinzel,serif}.ally span{color:#ff8fa0;letter-spacing:2px}
+.hint2{color:var(--mut);font-size:14px}
+.grim{display:grid;gap:14px}
+.grim .gh h2{font-size:clamp(30px,4vw,44px);color:var(--gold)}.grim .gh p{color:var(--mut);margin:4px 0 0}
+.grim h3{font-size:22px;margin-top:8px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;max-height:46vh;overflow:auto;padding:4px}
+.gc{display:grid;gap:4px;justify-items:center;padding:8px;border-radius:14px;border:1px solid #ffffff1a;background:#ffffff0a;color:var(--ink);cursor:pointer;font:inherit;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.gc:hover{transform:translateY(-5px)}
+.gc img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.gc b{font-size:13px}.gc span{font-size:11px;color:#ff8fa0;letter-spacing:1px}
+.gc.locked{cursor:default;opacity:.5}.gc.locked div{width:100%;aspect-ratio:3/4;border-radius:8px;display:grid;place-items:center;font:900 34px Cinzel,serif;background:radial-gradient(circle,#2a1257,#0b0814)}
+.trait{font-weight:700;color:var(--gold)}
+@media(max-width:760px){#stStage{grid-template-columns:1fr;align-content:start}.sc-l .tilt{width:min(62vw,240px)}.sc-t{min-height:0}}
+</style>
+<div class="sthead"><div><h1>The Legendary Chronicle</h1><div id="stSeason"></div></div><div id="stHud"></div><a class="btn" href="#gioca" style="min-height:44px">‹ Games</a></div>
+<div id="stStage"></div>
 </main>
 
 <!-- ============ COLLEZIONI ============ -->
@@ -368,7 +454,7 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;
 .ai input{flex:1;min-width:140px;font-size:14px!important}
 .ai .pr{flex:0 0 90px;min-width:0!important}
 .ai .sb.on{background:#c21d3a;border-color:#c21d3a}
-.sc{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:6px;margin-bottom:8px;align-items:center}.sc span{font-size:14px}.sc input{font-size:14px!important}
+.sc{display:grid;grid-template-columns:110px 74px minmax(0,1fr) auto;gap:6px;margin-bottom:8px;align-items:center}.sc span{font-size:14px}.sc input{font-size:14px!important}
 .sc label{display:grid;place-items:center;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:#241a40;cursor:pointer;font-size:13px;font-weight:700}
 .am{color:var(--cy);font-size:14px}
 </style>
@@ -387,7 +473,9 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;
       <div id="aList"></div></div>
     <div class="adm-s need"><b>Prezzo e collezioni</b><p>Il prezzo standard vale per tutte le carte senza un prezzo proprio.</p>
       <div class="arow"><input id="sCur" style="flex:0 0 70px" aria-label="Valuta"><input id="sPrice" type="number" min="0" step="0.5" aria-label="Prezzo standard"></div>
-      <p>Link e copertina delle collezioni (la copertina è facoltativa):</p><div id="sColl"></div>
+      <p>Per ogni collezione: quanti pezzi ha, il link e la copertina (facoltativa).</p><div id="sColl"></div>
+      <p style="margin-top:14px"><b>Statistiche visite</b><br>Incolla qui il codice di Cloudflare Web Analytics. Le tue visite non vengono contate.</p>
+      <input id="sCf" placeholder="Codice o token di Cloudflare" style="width:100%">
       <button class="abtn" id="aDl" style="margin-top:8px">⬇ Scarica una copia di sicurezza</button></div>
     <p id="aMsg" class="am"></p>
   </div>
@@ -423,5 +511,6 @@ body.cc #cc{opacity:1}
 <script src="artworks.js"></script>
 <script src="app.js"></script>
 <script src="games.js"></script>
+<script src="story.js"></script>
 </body>
 </html>

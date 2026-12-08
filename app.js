@@ -150,7 +150,7 @@ function packs(){
 document.addEventListener("click",e=>{const p=e.target.closest(".pk");if(p){const[x,y]=mid(p);burst(x,y-80,["#fff","#ffd84d","#ff3fa4","#3fe0ff"],40,10);sfx.whoosh()}});
 
 /* ====== schermate (router) ====== */
-const VIEWS={home:"vHome",gioca:"vGioca",collezioni:"vColl",memory:"vPlay",segui:"vPlay",puzzle:"vPlay"};
+const VIEWS={home:"vHome",gioca:"vGioca",collezioni:"vColl",memory:"vPlay",segui:"vPlay",puzzle:"vPlay",story:"vStory"};
 const HOMEPARTS=["top","nuove","classiche","info"];
 let curView=null;
 async function route(first){
@@ -163,6 +163,8 @@ async function route(first){
   document.querySelectorAll("nav [data-v]").forEach(a=>a.classList.toggle("here",a.dataset.v===name||(a.dataset.v==="gioca"&&v==="vPlay")));
   if(v==="vColl"&&change)packs();
   if(v==="vGioca"||v==="vPlay")window.LAGames&&LAGames.show(name);
+  if(v==="vStory"&&change)window.LAStory&&LAStory.show();
+  if(v==="vGioca")document.querySelectorAll("[data-story-badge]").forEach(b=>b.hidden=!(window.LAStory&&LAStory.ready()));
   if(name==="home"&&HOMEPARTS.includes(h)&&h!=="top")requestAnimationFrame(()=>$(h).scrollIntoView({behavior:change?"auto":"smooth"}));
   if(change&&!first&&!RM){const w=$("wipe");await wait(120);await w.animate([{translate:"0 0"},{translate:"-100% 0"}],{duration:320,easing:"cubic-bezier(.6,0,.4,1)",fill:"forwards"}).finished;w.style.visibility="hidden"}
 }
@@ -176,7 +178,7 @@ if(matchMedia("(pointer:fine)").matches&&!RM){
   document.body.classList.add("cc");
   addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;mx=e.clientX;my=e.clientY;if(!on){px=mx;py=my;on=true}
     const t=e.target.closest?e.target:null,adm=t&&t.closest(".adm-p");
-    const h2=!adm&&!!(t&&t.closest("a,button,label,select,.tilt,.pk,.mc,.tile,.sg"));
+    const h2=!adm&&!!(t&&t.closest("a,button,label,select,.tilt,.pk,.mc,.tile,.sg,.sc-t"));
     if(h2&&!hot)for(let i=0;i<6;i++){const a=i/6*6.283;spark({x:mx,y:my,vx:Math.cos(a)*2.2,vy:Math.sin(a)*2.2,l:1,d:.05,r:2,c:"#ffe7a6",s:true,g:0})}
     hot=h2;cc.classList.toggle("hot",hot);cc.style.opacity=adm?0:"";
     if(!adm&&Math.random()<.3)spark({x:mx,y:my,vx:(Math.random()-.5)*1.2,vy:Math.random()*1.2,l:1,d:.035+Math.random()*.03,r:1.4+Math.random()*2.2,c:["#ffe7a6","#e8c36a","#fff","#ff8fd0"][Math.floor(Math.random()*4)],s:true,g:.03})},{passive:true});
@@ -270,11 +272,15 @@ function aList(){
     <button class="sb${a.sold?" on":""}" data-f="sold">${a.sold?"SOLD ✓":"Segna venduta"}</button><button data-f="del" title="Togli dal sito">🗑</button>
     <input data-f="price" class="pr" type="number" min="0" step="0.5" value="${esc(a.price??"")}" placeholder="${esc(SITE.price)}" aria-label="Prezzo">
     <input data-f="link" value="${esc(a.link||"")}" placeholder="Link DeviantArt della carta"></div></div></div>`).join("");
-  $("sCur").value=SITE.cur;$("sPrice").value=SITE.price;
-  $("sColl").innerHTML=SITE.collections.map((c,i)=>`<div class="sc"><span>${esc(c.name)}</span><input data-c="${i}" value="${esc(c.url||"")}" placeholder="Link della cartella"><label>${c.cover?"✓ Cover":"🖼 Cover"}<input type="file" accept="image/*" data-cv="${i}" hidden></label></div>`).join("")}
+  $("sCur").value=SITE.cur;$("sPrice").value=SITE.price;$("sCf").value=SITE.cf||"";
+  $("sColl").innerHTML=SITE.collections.map((c,i)=>`<div class="sc"><span>${esc(c.name)}</span><input type="number" min="0" data-k="${i}" value="${esc((String(c.sub||"").match(/\d+/)||[""])[0])}" aria-label="Numero di pezzi" title="Quanti pezzi ci sono"><input data-c="${i}" value="${esc(c.url||"")}" placeholder="Link della cartella"><label>${c.cover?"✓ Cover":"🖼 Cover"}<input type="file" accept="image/*" data-cv="${i}" hidden></label></div>`).join("")}
+$("sCf").onchange=()=>{const v=$("sCf").value.trim(),m=v.match(/"token"\s*:\s*"([a-f0-9]+)"/i)||v.match(/^([a-f0-9]{20,})$/i);
+  if(v&&!m){amsg("Incolla il codice che ti dà Cloudflare (contiene \"token\").");return}SITE.cf=m?m[1]:"";$("sCf").value=SITE.cf;saveData();amsg(SITE.cf?"✓ Statistiche attivate! Le vedrai su Cloudflare.":"Statistiche disattivate.")};
 $("sCur").onchange=()=>{SITE.cur=$("sCur").value.trim()||"$";saveData();render();aList()};
 $("sPrice").onchange=()=>{SITE.price=$("sPrice").value===""?10:+$("sPrice").value;saveData();render();aList()};
 $("sColl").addEventListener("change",async e=>{const el=e.target;
+  if(el.dataset.k!==undefined){const c=SITE.collections[+el.dataset.k],unit=String(c.sub||"adoptable").replace(/^\s*\d+\s*/,"")||"adoptable";
+    c.sub=el.value===""?unit:`${+el.value} ${unit}`;saveData();if(!$("vColl").hidden)packs();amsg("✓ "+c.name+": "+c.sub);return}
   if(el.dataset.c!==undefined){const u=fixLink(el.value);if(u===null){amsg("Questo link non sembra valido: copialo dalla barra degli indirizzi di DeviantArt.");return}
     SITE.collections[+el.dataset.c].url=u;el.value=u;saveData();if(!$("vColl").hidden)packs();if(u)amsg("✓ Link di "+SITE.collections[+el.dataset.c].name+" salvato.")}
   if(el.dataset.cv!==undefined&&el.files[0]){const i=+el.dataset.cv;try{amsg("Carico la copertina…");const{b,ext}=await toImg(el.files[0],600),p=`img/coll-${i+1}.${ext}`;
@@ -286,6 +292,9 @@ $("aList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   if(b.dataset.f==="sold")a.sold=!a.sold;
   saveData();render();aList();
   if(b.dataset.f==="sold"&&a.sold){const t=document.querySelector(`#vHome .grid .tilt[data-n="${a.n}"]`);if(t){t.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>stampDrop(t,true),500)}}});
+
+/* statistiche visite (Cloudflare Web Analytics, senza cookie). Le tue visite non vengono contate. */
+if(SITE.cf&&/^[a-f0-9]+$/i.test(SITE.cf)&&!(store.get("la-gh")||{}).ok&&location.protocol==="https:"){const sc=document.createElement("script");sc.defer=true;sc.src="https://static.cloudflareinsights.com/beacon.min.js";sc.setAttribute("data-cf-beacon",JSON.stringify({token:SITE.cf}));document.head.appendChild(sc)}
 
 /* condiviso con i giochi */
 window.LA={A:()=>A,src,shuffle,burst,spark,mid,pop,okLink,DA_GALLERY,pad,esc,BSVG,RM,store,sfx,setSnd,getSnd:()=>SND,money,wait,bind};
