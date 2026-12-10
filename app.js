@@ -4,7 +4,7 @@
 const DA_SHOP="https://www.deviantart.com/sylphinespirit/shop";
 const DA_GALLERY="https://www.deviantart.com/sylphinespirit/gallery/103758757/legendary-artworks";
 const DA_ALL="https://www.deviantart.com/sylphinespirit/gallery";
-const NEW_DAYS=3;
+const NEW_COUNT=2; // quante delle ultime carte pubblicate mostrano il badge NEW
 /* ========================= */
 const GLOW=["#ff3fa4","#3fe0ff","#ffd84d","#9b6bff","#3fffb0","#ff7a3f"];
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -31,7 +31,8 @@ const EMB=[ // simboli delle bustine
 const SITE=Object.assign({cur:"$",price:10,collections:[]},window.SITE||{});
 let A=(window.ARTWORKS||[]).map(a=>({...a}));const URLS={};
 const src=a=>URLS[a.img]||a.img;
-const isNew=a=>!a.sold&&days(a.date)<=NEW_DAYS;
+const newest=()=>new Set([...A].sort((x,y)=>String(y.date).localeCompare(String(x.date))||y.n-x.n).slice(0,NEW_COUNT).map(x=>x.n));
+const isNew=a=>!a.sold&&newest().has(a.n);
 const priceOf=a=>a.price!==undefined&&a.price!==""?a.price:SITE.price;
 const money=a=>`${SITE.cur}${priceOf(a)}`;
 const BSVG=`<svg viewBox="0 0 100 100"><g fill="none" stroke="#e8c36a" stroke-width="2"><circle cx="50" cy="50" r="44"/><path d="M50 8 L86 72 L14 72Z M50 92 L14 28 L86 28Z"/></g><path d="M50 30l4 16 16 4-16 4-4 16-4-16-16-4 16-4z" fill="#ffe7a6"/></svg>`;
@@ -70,7 +71,7 @@ const setSnd=v=>{SND=v;store.set("la-snd",v)};
 function cardHTML(a,i,shown){
   const sq=a.h/a.w<1.1;
   return`<div class="tilt${shown?" shown":""}${a.sold?" isold":""}" tabindex="0" role="button" aria-label="Open Legendary Artwork #${pad(a.n)}${a.sold?", sold":""}" data-n="${a.n}" style="--glow:${GLOW[i%GLOW.length]}"><div class="flip">
-    <div class="card${sq?" sqf":""}"><img src="${esc(src(a))}" alt="Legendary Artwork #${pad(a.n)}" loading="lazy" decoding="async" width="${+a.w||900}" height="${+a.h||900}">${sq?`<span class="lab">#${pad(a.n)}</span>`:""}${a.sold?`<span class="stamp${shown?"":" pend"}"><i>SOLD</i></span>`:isNew(a)?'<span class="newb">NUOVA</span>':""}<div class="holo"></div><div class="spark"></div><div class="glare"></div></div><div class="back">${BSVG}</div></div></div>`;
+    <div class="card${sq?" sqf":""}"><img src="${esc(src(a))}" alt="Legendary Artwork #${pad(a.n)}" loading="lazy" decoding="async" width="${+a.w||900}" height="${+a.h||900}">${sq?`<span class="lab">#${pad(a.n)}</span>`:""}${a.sold?`<span class="stamp${shown?"":" pend"}"><i>SOLD</i></span>`:isNew(a)?'<span class="newb">NEW</span>':""}<div class="holo"></div><div class="spark"></div><div class="glare"></div></div><div class="back">${BSVG}</div></div></div>`;
 }
 /* inclinazione a molla */
 const LIVE=new Set();let springRaf=0;
