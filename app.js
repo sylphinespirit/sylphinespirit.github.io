@@ -153,9 +153,13 @@ document.addEventListener("click",e=>{const p=e.target.closest(".pk");if(p){cons
 /* ====== schermate (router) ====== */
 const VIEWS={home:"vHome",gioca:"vGioca",collezioni:"vColl",memory:"vPlay",segui:"vPlay",puzzle:"vPlay",story:"vStory"};
 const HOMEPARTS=["top","nuove","classiche","info"];
+/* English addresses in the URL bar (old ones still work) */
+const ALIAS={play:"gioca",collections:"collezioni",follow:"segui",new:"nuove",first:"classiche"};
+const hashName=()=>{const r=location.hash.slice(1);return ALIAS[r]||r};
+window.LAhash=hashName;
 let curView=null;
 async function route(first){
-  const h=location.hash.slice(1);if(h==="gestisci"){openAdmin();return}
+  const h=hashName();if(h==="gestisci"){openAdmin();return}
   const name=VIEWS[h]?h:"home",v=VIEWS[name];
   const change=curView!==v||v==="vPlay";
   if(change&&!first&&!RM){const w=$("wipe");w.style.visibility="visible";sfx.whoosh();
@@ -203,7 +207,7 @@ if(matchMedia("(pointer:fine)").matches&&!RM){
 /* ====== schermata d'ingresso (rapidissima) ====== */
 (async()=>{
   const el=$("intro");let seen=null;try{seen=sessionStorage.getItem("la-intro")}catch(e){}
-  const h=location.hash.slice(1);
+  const h=hashName();
   if(RM||seen||(VIEWS[h]&&h!=="home")||h==="gestisci"){el.remove();introDone();return}
   try{sessionStorage.setItem("la-intro","1")}catch(e){}
   fx.style.zIndex=101;
@@ -274,7 +278,13 @@ function aList(){
     <input data-f="price" class="pr" type="number" min="0" step="0.5" value="${esc(a.price??"")}" placeholder="${esc(SITE.price)}" aria-label="Prezzo">
     <input data-f="link" value="${esc(a.link||"")}" placeholder="Link DeviantArt della carta"></div></div></div>`).join("");
   $("sCur").value=SITE.cur;$("sPrice").value=SITE.price;$("sCf").value=SITE.cf||"";
+  const LG=SITE.legal||{};$("lName").value=LG.name||"";$("lMail").value=LG.email||"";$("lPiva").value=LG.piva||"";
   $("sColl").innerHTML=SITE.collections.map((c,i)=>`<div class="sc"><span>${esc(c.name)}</span><input type="number" min="0" data-k="${i}" value="${esc((String(c.sub||"").match(/\d+/)||[""])[0])}" aria-label="Numero di pezzi" title="Quanti pezzi ci sono"><input data-c="${i}" value="${esc(c.url||"")}" placeholder="Link della cartella"><label>${c.cover?"✓ Cover":"🖼 Cover"}<input type="file" accept="image/*" data-cv="${i}" hidden></label></div>`).join("")}
+["lName","lMail","lPiva"].forEach(id=>$(id).onchange=()=>{const v=$(id).value.trim();SITE.legal=SITE.legal||{};
+  if(id==="lMail"&&v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){amsg("Questa email non sembra valida.");return}
+  if(id==="lPiva"&&v&&!/^(IT)?\d{11}$/i.test(v.replace(/\s/g,""))){amsg("La partita IVA italiana ha 11 cifre.");return}
+  SITE.legal[{lName:"name",lMail:"email",lPiva:"piva"}[id]]=id==="lPiva"?v.replace(/\s/g,"").toUpperCase():v;
+  const d=new Date();SITE.legal.updated=d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});saveData();legalFooter();amsg("✓ Dati legali salvati.")});
 $("sCf").onchange=()=>{const v=$("sCf").value.trim(),m=v.match(/"token"\s*:\s*"([a-f0-9]+)"/i)||v.match(/^([a-f0-9]{20,})$/i);
   if(v&&!m){amsg("Incolla il codice che ti dà Cloudflare (contiene \"token\").");return}SITE.cf=m?m[1]:"";$("sCf").value=SITE.cf;saveData();amsg(SITE.cf?"✓ Statistiche attivate! Le vedrai su Cloudflare.":"Statistiche disattivate.")};
 $("sCur").onchange=()=>{SITE.cur=$("sCur").value.trim()||"$";saveData();render();aList()};
@@ -293,6 +303,10 @@ $("aList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   if(b.dataset.f==="sold")a.sold=!a.sold;
   saveData();render();aList();
   if(b.dataset.f==="sold"&&a.sold){const t=document.querySelector(`#vHome .grid .tilt[data-n="${a.n}"]`);if(t){t.scrollIntoView({block:"center",behavior:"smooth"});setTimeout(()=>stampDrop(t,true),500)}}});
+
+/* piè di pagina con i dati legali (P.IVA in home se presente) */
+function legalFooter(){const L=SITE.legal||{},f=$("ftOwner");if(!f)return;f.textContent=`© ${new Date().getFullYear()} ${L.name?L.name+" · ":""}SylphineSpirit · Legendary Artworks${L.piva?" · P.IVA "+L.piva:""}`}
+legalFooter();
 
 /* statistiche visite (Cloudflare Web Analytics, senza cookie). Le tue visite non vengono contate. */
 if(SITE.cf&&/^[a-f0-9]+$/i.test(SITE.cf)&&!(store.get("la-gh")||{}).ok&&location.protocol==="https:"){const sc=document.createElement("script");sc.defer=true;sc.src="https://static.cloudflareinsights.com/beacon.min.js";sc.setAttribute("data-cf-beacon",JSON.stringify({token:SITE.cf}));document.head.appendChild(sc)}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy · Legendary Artworks</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:dark;--bg:#0b0814;--ink:#f3eefc;--mut:#b2a8cc;--gold:#e8c36a;--line:rgba(232,195,106,.25)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(60% 40% at 50% 0,#2b1450,transparent 70%),var(--bg);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+a{color:var(--gold)}
+h1,h2{font-family:Cinzel,Georgia,serif;line-height:1.1}
+h1{font-size:clamp(32px,5vw,46px);color:var(--gold);margin:16px 0 6px}
+h2{font-size:22px;margin:34px 0 8px}
+.mut{color:var(--mut);font-size:15px}
+.box{background:#1a1230;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px;border-bottom:1px solid #ffffff1a;vertical-align:top}
+button{min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:#241a40;color:var(--ink);font:700 15px Figtree,sans-serif;cursor:pointer}
+.lang{display:flex;gap:8px;margin-top:8px}.lang a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px}
+.blank{color:#ff9aa6;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html#home">‹ Back to the site</a>
+
+<section id="en">
+<h1>Privacy Policy</h1>
+<p class="mut">Last updated: <span class="upd"></span></p>
+<div class="box"><b>In short:</b> this site uses no cookies, no advertising and no tracking of any kind. Fonts and images are served from this site itself. The only data involved are the technical logs kept by the hosting provider, and the game progress and preferences saved in your own browser.</div>
+
+<h2>1. Who runs this site</h2>
+<p>This site is run by <span class="who"></span>. The site owner does not collect, receive or store any personal data of visitors. For any question about privacy you can contact <span class="mail"></span>.</p>
+
+<h2>2. Hosting (GitHub Pages)</h2>
+<p>This site is hosted on GitHub Pages, a service of GitHub, Inc. When you visit any website your browser sends technical information such as your IP address. GitHub states that it may log the IP addresses of visitors to GitHub Pages sites for the security and integrity of its service. These logs are handled by GitHub under its own <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Privacy Statement</a>, which also covers transfers of data outside the EU. The legal basis is the legitimate interest in running a secure website (Art. 6(1)(f) GDPR). The site owner does not receive or store these logs.</p>
+
+<h2>3. Data saved in your browser</h2>
+<p>To make the games and the site work, some information is saved only on your device (browser local storage). It never leaves your device and is not shared with anyone. Under EU rules these are technical storage items that do not require consent.</p>
+<table>
+<tr><th>What</th><th>Why</th></tr>
+<tr><td>Game progress (stars, records, story chapters, Grimoire)</td><td>To keep your progress in the mini-games and the Legendary Chronicle</td></tr>
+<tr><td>Sound on/off, tutorials already seen</td><td>To remember your preferences</td></tr>
+<tr><td>Intro already shown (session only)</td><td>To avoid showing the opening animation again during the same visit</td></tr>
+</table>
+<p>You can delete this data at any time from your browser settings, or with this button:</p>
+<p><button id="wipe">Delete my saved data from this site</button> <span id="wiped" class="mut"></span></p>
+
+<h2>4. Visitor statistics</h2>
+<p class="stats-off">This site does not use analytics.</p>
+<p class="stats-on" hidden>This site uses Cloudflare Web Analytics to count visits in aggregate form. It does not use cookies or local storage and does not track you across sites. Cloudflare processes technical data such as your IP address on behalf of the site owner, under its <a href="https://www.cloudflare.com/privacypolicy/">Privacy Policy</a>. Legal basis: legitimate interest in knowing how many people visit the site (Art. 6(1)(f) GDPR).</p>
+
+<h2>5. Purchases and external links</h2>
+<p>Adoptables are sold through DeviantArt. When you follow a link to DeviantArt, or buy there, DeviantArt’s own <a href="https://www.deviantart.com/about/policy/privacy/">privacy policy</a> and terms apply. This site does not process payments or collect personal details.</p>
+
+<h2>6. Your rights</h2>
+<p>Under the GDPR you have the right to access, correct or delete your personal data, to restrict or object to its processing, and to lodge a complaint with a supervisory authority (usually the data protection authority of the country where you live). Since this site keeps no personal data of its own, requests about the hosting logs should be sent to GitHub directly.</p>
+</section>
+
+
+</main>
+<script src="artworks.js"></script>
+<script>
+{
+const S=window.SITE||{},L=S.legal||{};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.querySelectorAll(".who").forEach(e=>e.innerHTML=(L.name?esc(L.name)+" · ":"")+"SylphineSpirit"+(L.piva?` (VAT/P.IVA ${esc(L.piva)})`:""));
+document.querySelectorAll(".mail").forEach(e=>e.innerHTML=L.email?`<a href="mailto:${esc(L.email)}">${esc(L.email)}</a> (${esc(L.email)})`:`SylphineSpirit with a note on <a href="https://www.deviantart.com/sylphinespirit">DeviantArt</a>`);
+document.querySelectorAll(".upd").forEach(e=>e.textContent=L.updated||"December 2026");
+const on=!!S.cf;document.querySelectorAll(".stats-on").forEach(e=>e.hidden=!on);document.querySelectorAll(".stats-off").forEach(e=>e.hidden=on);
+document.getElementById("wipe").onclick=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("la-")&&k!=="la-gh").forEach(k=>localStorage.removeItem(k));sessionStorage.clear();document.getElementById("wiped").textContent="Done: your saved data has been deleted."}catch(e){document.getElementById("wiped").textContent="Your browser blocked this: delete site data from its settings."}};
+}
+</script>
+</body>
+</html>

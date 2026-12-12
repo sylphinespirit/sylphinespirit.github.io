@@ -15,8 +15,7 @@
 <meta property="og:url" content="https://sylphinespirit.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800;900&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE: a duel arena at night: dramatic, glowing, playful
    IDEA: a binder of legendary cards on a summoning circle; cards are drawn face-down and flip as you scroll
@@ -69,7 +68,7 @@ nav .links a.here{background:rgba(232,195,106,.18);color:var(--gold)}
 </style>
 <nav>
   <a class="logo" href="#home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#e8c36a"/></svg><span class="lt">Sylphine<b>Spirit</b></span></a>
-  <div class="links"><a class="sec" href="#nuove">New series</a><a class="sec" href="#classiche">First series</a><a href="#gioca" data-v="gioca">Play</a><a href="#collezioni" data-v="collezioni">Collections</a><a class="cta" id="daLink" href="https://www.deviantart.com/sylphinespirit/shop">Shop</a></div>
+  <div class="links"><a class="sec" href="#new">New series</a><a class="sec" href="#first">First series</a><a href="#play" data-v="gioca">Play</a><a href="#collections" data-v="collezioni">Collections</a><a class="cta" id="daLink" href="https://www.deviantart.com/sylphinespirit/shop">Shop</a></div>
 </nav>
 
 <!-- ============ HOME ============ -->
@@ -109,7 +108,7 @@ nav .links a.here{background:rgba(232,195,106,.18);color:var(--gold)}
   <div>
     <h1>Legendary Artworks</h1>
     <p>Monsters, warriors and sorceresses in duel-card style. Every artwork is a one-of-a-kind adoptable: once it’s taken, it’s yours alone.</p>
-    <div class="btns"><a class="btn main" href="#nuove">✦ Explore the new series</a><a class="btn shop" id="heroShop" href="https://www.deviantart.com/sylphinespirit/shop">Visit the shop</a></div>
+    <div class="btns"><a class="btn main" href="#new">✦ Explore the new series</a><a class="btn shop" id="heroShop" href="https://www.deviantart.com/sylphinespirit/shop">Visit the shop</a></div>
   </div>
   <div class="fan" id="fan"></div>
 </header>
@@ -196,14 +195,14 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;
   <div class="steps">
     <div class="step"><div class="n">I</div><h3>Pick your card</h3><p>Browse the series and find the monster or character that speaks to you.</p></div>
     <div class="step"><div class="n">II</div><h3>Open the shop</h3><p>Tap “Buy on DeviantArt” on the card, or head straight to my shop.</p></div>
-    <div class="step"><div class="n">III</div><h3>It’s yours</h3><p>Buy it in one click from the DeviantArt shop and the adoptable is yours, forever.</p></div>
+    <div class="step"><div class="n">III</div><h3>It’s yours</h3><p>Buy it in one click from the DeviantArt shop and the adoptable is yours, forever. Purchases are handled by DeviantArt under its terms.</p></div>
   </div>
   <div class="teasers">
-    <a class="teaser g" href="#gioca"><span class="ic" aria-hidden="true">🎴</span><h3>Play</h3><p>Three mini-games with the cards of the collection. Beat your best score!</p></a>
-    <a class="teaser c" href="#collezioni"><span class="ic" aria-hidden="true">📦</span><h3>More collections</h3><p>Duelist, Wizard, Trainer and many more collections to discover.</p></a>
+    <a class="teaser g" href="#play"><span class="ic" aria-hidden="true">🎴</span><h3>Play</h3><p>Three mini-games with the cards of the collection. Beat your best score!</p></a>
+    <a class="teaser c" href="#collections"><span class="ic" aria-hidden="true">📦</span><h3>More collections</h3><p>Duelist, Wizard, Trainer and many more collections to discover.</p></a>
   </div>
 </div></section>
-<footer><span>© SylphineSpirit · Legendary Artworks</span><span>Every adoptable is one of a kind.</span></footer>
+<footer><span id="ftOwner">© SylphineSpirit · Legendary Artworks</span><span>All characters are original designs, not affiliated with any trading card game. · <a href="privacy.html" style="color:var(--gold)">Privacy</a> · No cookies, no tracking</span></footer>
 </main>
 
 <!-- ============ GIOCA: HUB ============ -->
@@ -261,7 +260,7 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;
   <a class="chron" href="#story"><div class="chron-art"><span></span><span></span><span></span></div><div class="chron-txt"><span class="tag g" data-story-badge>✦ New chapter today</span><h2>The Legendary Chronicle</h2><p>A new story chapter every day. Meet the legends of the cards, make your choices, gather 7 shards and face the final duel.</p><span class="go">Play today’s chapter ›</span></div></a>
   <div class="games">
     <a class="gtile m" href="#memory"><div class="scene sc-m"><div class="mini"></div><div class="mini"></div></div><h2>Memory</h2><p>Find the matching pairs in as few moves as possible.</p><div class="row"><span class="stars" data-g="memory"></span><span class="go">Play ›</span></div></a>
-    <a class="gtile s" href="#segui"><div class="scene sc-s"><div class="mini"></div><div class="mini f"></div><div class="mini"></div></div><h2>Follow the Card</h2><p>Keep your eye on the card while the others shuffle around.</p><div class="row"><span class="stars" data-g="segui"></span><span class="go">Play ›</span></div></a>
+    <a class="gtile s" href="#follow"><div class="scene sc-s"><div class="mini"></div><div class="mini f"></div><div class="mini"></div></div><h2>Follow the Card</h2><p>Keep your eye on the card while the others shuffle around.</p><div class="row"><span class="stars" data-g="segui"></span><span class="go">Play ›</span></div></a>
     <a class="gtile p" href="#puzzle"><div class="scene sc-p"><div class="pz"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h2>Legendary Puzzle</h2><p>Rebuild the artwork by swapping the pieces.</p><div class="row"><span class="stars" data-g="puzzle"></span><span class="go">Play ›</span></div></a>
   </div>
 </section>
@@ -393,7 +392,7 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;
 .trait{font-weight:700;color:var(--gold)}
 @media(max-width:760px){#stStage{grid-template-columns:1fr;align-content:start}.sc-l .tilt{width:min(62vw,240px)}.sc-t{min-height:0}}
 </style>
-<div class="sthead"><div><h1>The Legendary Chronicle</h1><div id="stSeason"></div></div><div id="stHud"></div><a class="btn" href="#gioca" style="min-height:44px">‹ Games</a></div>
+<div class="sthead"><div><h1>The Legendary Chronicle</h1><div id="stSeason"></div></div><div id="stHud"></div><a class="btn" href="#play" style="min-height:44px">‹ Games</a></div>
 <div id="stStage"></div>
 </main>
 
@@ -487,6 +486,9 @@ footer{border-top:1px solid var(--line);padding:30px max(5vw,16px);display:flex;
       <p>Per ogni collezione: quanti pezzi ha, il link e la copertina (facoltativa).</p><div id="sColl"></div>
       <p style="margin-top:14px"><b>Statistiche visite</b><br>Incolla qui il codice di Cloudflare Web Analytics. Le tue visite non vengono contate.</p>
       <input id="sCf" placeholder="Codice o token di Cloudflare" style="width:100%">
+      <p style="margin-top:14px"><b>Dati legali (tutti facoltativi)</b><br>Se li lasci vuoti il sito mostra solo “SylphineSpirit”. La partita IVA, se un giorno la apri, compare in fondo alla home.</p>
+      <div class="arow"><input id="lName" placeholder="Nome pubblico (facoltativo)"><input id="lMail" placeholder="Email di contatto (facoltativa)"></div>
+      <div class="arow"><input id="lPiva" placeholder="Partita IVA (se ce l’hai)"></div>
       <button class="abtn" id="aDl" style="margin-top:8px">⬇ Scarica una copia di sicurezza</button></div>
     <p id="aMsg" class="am"></p>
   </div>

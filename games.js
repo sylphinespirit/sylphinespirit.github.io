@@ -108,7 +108,7 @@ async function result(g,lv,{stars,score,unit,lines,picks}){
     <div class="score" id="rScore">0</div><p>${unit}</p>${lines?`<p>${lines}</p>`:""}
     ${picks&&picks.length?`<p style="font-size:14px">Like them? They’re for sale:</p><div class="picks">${picks.map(a=>`<a href="${buyOf(a)}" title="#${pad(a.n)}"><img src="${imgOf(a)}" alt="Legendary Artwork #${pad(a.n)}"></a>`).join("")}</div>`:""}
     <button class="big" id="rAgain">Play again</button><button class="ghost" id="rMenu">More games</button>`);
-  $("rAgain").onclick=()=>{sfx.tap();o.remove();GAMES[g].play(lv)};$("rMenu").onclick=()=>location.hash="gioca";
+  $("rAgain").onclick=()=>{sfx.tap();o.remove();GAMES[g].play(lv)};$("rMenu").onclick=()=>location.hash="play";
   const el=$("rScore"),t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(score*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);
   sfx.win();vib([30,40,30]);
   const ss=o.querySelectorAll(".bigstars span");
@@ -230,7 +230,7 @@ const puzzle={title:"Legendary Puzzle",tag:"Rebuild the artwork by swapping the 
 const GAMES={memory,segui,puzzle};
 let snd=$("pSnd");const sndUI=()=>snd.textContent=L.getSnd()?"🔊":"🔇";sndUI();
 snd.onclick=()=>{L.setSnd(!L.getSnd());sndUI();sfx.tap()};
-$("pBack").onclick=()=>{location.hash="gioca"};
+$("pBack").onclick=()=>{location.hash="play"};
 $("pHelp").onclick=()=>{if(!cur)return;const g=cur;stopAll();tutorial(g).then(()=>{if(cur===g)startScreen(g)})};
 
 window.LAGames={show(name){
@@ -239,5 +239,5 @@ window.LAGames={show(name){
   if(!GAMES[name])return;cur=name;stopAll();stage.innerHTML="";$("pTitle").textContent=GAMES[name].title;hud(GAMES[name].hudIdle);
   requestAnimationFrame(()=>{if(!store.get("la-tut-"+name))tutorial(name).then(()=>{if(cur===name)startScreen(name)});else startScreen(name)});
 }};
-const h=location.hash.slice(1);if(h==="gioca"||GAMES[h])LAGames.show(h);
+const h=window.LAhash?LAhash():location.hash.slice(1);if(h==="gioca"||GAMES[h])LAGames.show(h);
 }
