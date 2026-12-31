@@ -63,4 +63,4 @@ window.ARTWORKS=[{"n":1,"s":"old","img":"img/001.webp","w":900,"h":900,"date":"2
 {"n":61,"s":"new","img":"img/061.webp","w":900,"h":1164,"date":"2026-12-30","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-061-1427898576","sold":false},
 {"n":62,"s":"new","img":"img/062.webp","w":900,"h":1164,"date":"2026-12-30","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-062-1427898596","sold":false},
 {"n":63,"s":"new","img":"img/063.webp","w":900,"h":1164,"date":"2026-12-31","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-063-1427898616","sold":false},
-{"n":64,"s":"new","img":"img/064.webp","w":900,"h":1164,"date":"2026-12-31","link":"","sold":false}];
+{"n":64,"s":"new","img":"img/064.webp","w":900,"h":1164,"date":"2026-12-31","link":"https://www.deviantart.com/sylphinespirit/art/Legendary-Artwork-064-1427898633","sold":false}];
